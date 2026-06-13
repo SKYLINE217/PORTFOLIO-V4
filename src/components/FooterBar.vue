@@ -3,19 +3,15 @@ const currentYear = new Date().getFullYear()
 </script>
 
 <template>
-  <footer class="footer">
+  <footer class="section-dark footer">
     <div class="container">
-      <div class="footer-inner">
-        <div class="footer-left">
-          <p class="footer-copyright">
-            © {{ currentYear }} Sumit Kumar Khadanga
-          </p>
-          <p class="footer-meta">
-            BT22GCS213 · NIIT University
-          </p>
+      <div class="footer-layout">
+        <div class="footer-brand">
+          <h2 class="footer-logo">sumit khadanga</h2>
+          <p class="footer-tagline">Built with precision. Secured by design.</p>
         </div>
 
-        <div class="footer-right">
+        <div class="footer-links">
           <a
             href="https://github.com/SKYLINE217"
             target="_blank"
@@ -41,88 +37,84 @@ const currentYear = new Date().getFullYear()
         </div>
       </div>
 
-      <div class="footer-divider"></div>
-
-      <p class="footer-tagline">
-        Built with precision. Secured by design.
-      </p>
+      <div class="footer-bottom">
+        <p class="footer-copy">© {{ currentYear }} Sumit Kumar Khadanga. All rights reserved.</p>
+        <p class="footer-meta">BT22GCS213 · NIIT University</p>
+      </div>
     </div>
   </footer>
 </template>
 
 <style scoped>
 .footer {
-  background: var(--surface-abyss);
-  padding: var(--spacing-56) 0 var(--spacing-32);
-  border-top: 1px solid rgba(112, 112, 125, 0.1);
+  padding-top: var(--spacing-80);
+  padding-bottom: var(--spacing-40);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.footer-inner {
+.footer-layout {
   display: flex;
-  align-items: flex-start;
   justify-content: space-between;
-  gap: var(--spacing-32);
-  flex-wrap: wrap;
+  align-items: flex-end;
+  margin-bottom: var(--spacing-80);
 }
 
-.footer-copyright {
-  font-family: var(--font-body);
-  font-size: var(--text-body-sm);
-  font-weight: var(--font-weight-regular);
-  color: var(--color-silver);
-}
-
-.footer-meta {
-  font-family: var(--font-body);
-  font-size: var(--text-caption);
-  font-weight: var(--font-weight-regular);
-  color: var(--color-lead);
-  margin-top: var(--spacing-4);
-}
-
-.footer-right {
-  display: flex;
-  gap: var(--spacing-24);
-}
-
-.footer-link {
-  font-family: var(--font-body);
-  font-size: var(--text-body-sm);
-  font-weight: var(--font-weight-regular);
-  color: var(--color-silver);
-  text-decoration: none;
-  transition: color var(--transition-fast);
-}
-
-.footer-link:hover {
-  color: var(--color-starlight);
-}
-
-.footer-divider {
-  width: 100%;
-  height: 1px;
-  background: rgba(112, 112, 125, 0.1);
-  margin: var(--spacing-32) 0;
+.footer-logo {
+  font-family: var(--font-primary);
+  font-size: var(--text-heading-sm);
+  font-weight: var(--font-weight-light);
+  color: var(--color-paper-white);
+  margin-bottom: var(--spacing-16);
+  letter-spacing: -0.02em;
 }
 
 .footer-tagline {
-  font-family: var(--font-body);
+  font-family: var(--font-primary);
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-smoke);
+}
+
+.footer-links {
+  display: flex;
+  gap: var(--spacing-32);
+}
+
+.footer-link {
+  font-family: var(--font-primary);
   font-size: var(--text-caption);
   font-weight: var(--font-weight-regular);
-  color: var(--color-lead);
-  text-align: center;
+  color: var(--color-paper-white);
+  text-transform: uppercase;
   letter-spacing: 0.08em;
 }
 
-/* ── Responsive ── */
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--spacing-32);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-copy,
+.footer-meta {
+  font-family: var(--font-primary);
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-smoke);
+}
+
 @media (max-width: 768px) {
-  .footer-inner {
+  .footer-layout {
     flex-direction: column;
-    align-items: center;
-    text-align: center;
+    align-items: flex-start;
+    gap: var(--spacing-48);
   }
 
-  .footer-right {
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
     gap: var(--spacing-16);
   }
 }

@@ -2,17 +2,25 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 
 const isScrolled = ref(false)
+const isDarkSurface = ref(true) // starts on dark hero
 const isMobileMenuOpen = ref(false)
 
 const navLinks = [
-  { label: 'About', href: '#about' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'WORK', href: '#projects' },
+  { label: 'ABOUT', href: '#about' },
+  { label: 'EXPERIENCE', href: '#experience' },
+  { label: 'CONTACT', href: '#contact' },
 ]
 
 function handleScroll() {
   isScrolled.value = window.scrollY > 60
+
+  // Detect if we're over a dark or light section
+  const heroEl = document.querySelector('#hero')
+  if (heroEl) {
+    const heroBottom = heroEl.getBoundingClientRect().bottom
+    isDarkSurface.value = heroBottom > 80
+  }
 }
 
 function toggleMobileMenu() {
@@ -41,11 +49,18 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <header id="navbar" class="nav-entrance" :class="{ 'nav--scrolled': isScrolled }">
+  <header
+    id="navbar"
+    class="nav-entrance"
+    :class="{
+      'nav--scrolled': isScrolled,
+      'nav--dark': isDarkSurface && !isScrolled,
+      'nav--light': !isDarkSurface || isScrolled
+    }"
+  >
     <nav class="nav-inner container">
       <a href="#" class="nav-logo" @click.prevent="scrollToSection('#hero')">
-        <span class="logo-mark">S</span>
-        <span class="logo-text">Sumit</span>
+        sumit khadanga
       </a>
 
       <ul class="nav-links" :class="{ 'nav-links--open': isMobileMenuOpen }">
@@ -60,21 +75,12 @@ onUnmounted(() => {
         </li>
       </ul>
 
-      <a
-        href="#contact"
-        class="nav-cta"
-        @click.prevent="scrollToSection('#contact')"
-      >
-        Let's Talk
-      </a>
-
       <button
         class="mobile-toggle"
         :class="{ 'mobile-toggle--open': isMobileMenuOpen }"
         @click="toggleMobileMenu"
         aria-label="Toggle navigation menu"
       >
-        <span></span>
         <span></span>
         <span></span>
       </button>
@@ -96,109 +102,72 @@ header {
   left: 0;
   right: 0;
   z-index: 1000;
-  padding: var(--spacing-16) 0;
-  transition: background-color var(--transition-base),
-              backdrop-filter var(--transition-base),
-              border-color var(--transition-base);
-  border-bottom: 1px solid transparent;
+  padding: var(--spacing-24) 0;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+/* Dark surface — white text, transparent bg */
+header.nav--dark {
+  color: var(--color-paper-white);
+}
+
+/* Light surface — black text */
+header.nav--light {
+  color: var(--color-carbon);
 }
 
 header.nav--scrolled {
-  background-color: rgba(23, 23, 33, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom-color: rgba(112, 112, 125, 0.15);
+  background-color: var(--color-paper-white);
+  color: var(--color-carbon);
 }
 
 .nav-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-32);
 }
 
-/* Logo */
+/* Logo — editorial text, no mark */
 .nav-logo {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-12);
+  font-family: var(--font-primary);
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-regular);
   text-decoration: none;
-  color: var(--color-starlight);
+  color: inherit;
+  letter-spacing: 0.02em;
 }
 
 .nav-logo:hover {
-  color: var(--color-starlight);
+  opacity: 0.6;
 }
 
-.logo-mark {
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-mercury-blue);
-  color: var(--color-pure-white);
-  border-radius: var(--radius-md);
-  font-family: var(--font-display);
-  font-size: var(--text-subheading);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: -0.02em;
-}
-
-.logo-text {
-  font-family: var(--font-display);
-  font-size: var(--text-subheading);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: 0.01em;
-}
-
-/* Nav Links */
+/* Nav Links — ghost style */
 .nav-links {
   display: flex;
   align-items: center;
-  gap: var(--spacing-8);
+  gap: var(--spacing-4);
 }
 
 .nav-link {
-  font-family: var(--font-body);
-  font-size: var(--text-body-sm);
+  font-family: var(--font-primary);
+  font-size: var(--text-caption);
   font-weight: var(--font-weight-regular);
-  color: var(--color-silver);
+  color: inherit;
   padding: var(--spacing-8) var(--spacing-16);
-  border-radius: var(--radius-pill);
-  transition: color var(--transition-fast), background-color var(--transition-fast);
   text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: opacity var(--transition-fast);
 }
 
 .nav-link:hover {
-  color: var(--color-starlight);
-  background-color: var(--surface-interactive);
+  opacity: 0.5;
 }
 
-/* CTA Button */
-.nav-cta {
-  font-family: var(--font-body);
-  font-size: var(--text-body-sm);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-starlight);
-  background: rgba(205, 221, 255, 0.12);
-  padding: var(--spacing-8) var(--spacing-20);
-  border-radius: var(--radius-pill-lg);
-  text-decoration: none;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
-  white-space: nowrap;
-}
-
-.nav-cta:hover {
-  background: rgba(205, 221, 255, 0.22);
-  color: var(--color-pure-white);
-}
-
-/* Mobile Toggle */
+/* Mobile Toggle — two lines */
 .mobile-toggle {
   display: none;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
   padding: var(--spacing-8);
   cursor: pointer;
   z-index: 1001;
@@ -206,40 +175,29 @@ header.nav--scrolled {
 
 .mobile-toggle span {
   display: block;
-  width: 22px;
-  height: 2px;
-  background: var(--color-starlight);
-  border-radius: 1px;
+  width: 24px;
+  height: 1px;
+  background: currentColor;
   transition: transform var(--transition-base), opacity var(--transition-fast);
 }
 
 .mobile-toggle--open span:nth-child(1) {
-  transform: rotate(45deg) translate(5px, 5px);
+  transform: rotate(45deg) translate(2px, 4px);
 }
 
 .mobile-toggle--open span:nth-child(2) {
-  opacity: 0;
+  transform: rotate(-45deg) translate(2px, -4px);
 }
 
-.mobile-toggle--open span:nth-child(3) {
-  transform: rotate(-45deg) translate(5px, -5px);
-}
-
-/* Mobile Overlay */
 .mobile-overlay {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(23, 23, 33, 0.6);
+  background: rgba(0, 0, 0, 0.3);
   z-index: 999;
 }
 
-/* ── Responsive ── */
 @media (max-width: 768px) {
-  .nav-cta {
-    display: none;
-  }
-
   .mobile-toggle {
     display: flex;
   }
@@ -248,17 +206,15 @@ header.nav--scrolled {
     position: fixed;
     top: 0;
     right: -100%;
-    width: 280px;
+    width: 100%;
     height: 100vh;
     flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    padding: 100px var(--spacing-32) var(--spacing-32);
-    background: var(--surface-abyss);
-    border-left: 1px solid rgba(112, 112, 125, 0.15);
+    align-items: center;
+    justify-content: center;
+    background: var(--color-paper-white);
     transition: right var(--transition-base);
     z-index: 1000;
-    gap: var(--spacing-4);
+    gap: var(--spacing-12);
   }
 
   .nav-links--open {
@@ -266,9 +222,10 @@ header.nav--scrolled {
   }
 
   .nav-link {
-    font-size: var(--text-body);
-    width: 100%;
-    padding: var(--spacing-12) var(--spacing-16);
+    font-size: var(--text-subheading);
+    font-weight: var(--font-weight-light);
+    color: var(--color-carbon);
+    padding: var(--spacing-16);
   }
 
   .mobile-overlay {

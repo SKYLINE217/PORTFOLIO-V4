@@ -3,19 +3,12 @@ import { useTypewriter } from '../composables/useTypewriter'
 import heroBg from '../assets/images/hero-bg.png'
 
 const { displayText } = useTypewriter([
-  'Cybersecurity Engineer',
-  'Memory Forensics',
-  'Malware Analyst',
-  'CTF Player',
-  'Digital Forensics',
-])
+  'Cybersecurity',
+  'Forensics',
+  'Defense',
+], { typeSpeed: 100, deleteSpeed: 60, pauseDuration: 2500 })
 
-function scrollToContact() {
-  const el = document.querySelector('#contact')
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-}
-
-function scrollToProjects() {
+function scrollToWork() {
   const el = document.querySelector('#projects')
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
@@ -23,54 +16,34 @@ function scrollToProjects() {
 
 <template>
   <section id="hero" class="hero">
-    <!-- Background image layer -->
+    <!-- Full-bleed dark background with organic 3D render -->
     <div class="hero-bg" :style="{ backgroundImage: `url(${heroBg})` }"></div>
 
-    <!-- Gradient overlay -->
-    <div class="hero-overlay"></div>
-
-    <!-- Scan line effect -->
-    <div class="hero-scanline"></div>
-
-    <!-- Content -->
-    <div class="hero-content container">
-      <div class="hero-badge hero-entrance-1">
-        <span class="badge-dot"></span>
-        Available for opportunities
-      </div>
-
-      <h1 class="hero-title hero-entrance-2">
-        Sumit Kumar<br />
-        <span class="hero-title-accent">Khadanga</span>
+    <!-- Content centered over black frame -->
+    <div class="hero-content">
+      <h1 class="hero-title hero-entrance-1">
+        Sumit Kumar<br/>Khadanga
       </h1>
 
-      <div class="hero-typewriter hero-entrance-3">
-        <span class="typewriter-text">{{ displayText }}</span>
-        <span class="typewriter-cursor">|</span>
-      </div>
-
-      <p class="hero-description hero-entrance-4">
-        Building tools that analyze, decode, and defend.
-        Specializing in memory forensics, malware analysis,
-        and automated security tooling.
-      </p>
-
-      <div class="hero-actions hero-entrance-5">
-        <button class="btn-primary" @click="scrollToContact">
-          Get in Touch
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </button>
-        <button class="btn-ghost" @click="scrollToProjects">
-          View Work
-        </button>
+      <div class="hero-role hero-entrance-2">
+        <span class="role-text">{{ displayText }}</span>
+        <span class="role-cursor"></span>
       </div>
     </div>
 
-    <!-- Scroll indicator -->
-    <div class="hero-scroll-indicator hero-entrance-5">
-      <div class="scroll-line"></div>
+    <!-- Scroll indicator — circular text path -->
+    <div class="scroll-indicator hero-entrance-3" @click="scrollToWork">
+      <svg viewBox="0 0 100 100" class="scroll-circle">
+        <defs>
+          <path id="circlePath" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
+        </defs>
+        <text>
+          <textPath href="#circlePath" startOffset="0%">
+            SCROLL TO EXPLORE · SCROLL TO EXPLORE ·
+          </textPath>
+        </text>
+      </svg>
+      <div class="scroll-arrow">↓</div>
     </div>
   </section>
 </template>
@@ -83,221 +56,124 @@ function scrollToProjects() {
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  background: var(--color-ink-black);
 }
 
-/* Background */
+/* Full-bleed 3D organic render background */
 .hero-bg {
   position: absolute;
   inset: 0;
   background-size: cover;
-  background-position: center 40%;
+  background-position: center;
   background-repeat: no-repeat;
-  transform: scale(1.05);
-  animation: heroZoom 20s ease-in-out infinite alternate;
+  opacity: 0.5;
 }
 
-@keyframes heroZoom {
-  from { transform: scale(1.05); }
-  to { transform: scale(1.12); }
-}
-
-/* Overlay gradient */
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(23, 23, 33, 0.4) 0%,
-    rgba(23, 23, 33, 0.6) 40%,
-    rgba(23, 23, 33, 0.85) 70%,
-    var(--color-deep-space) 100%
-  );
-}
-
-/* Subtle scan line */
-.hero-scanline {
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(82, 102, 235, 0.02) 2px,
-    rgba(82, 102, 235, 0.02) 4px
-  );
-  pointer-events: none;
-}
-
-/* Content */
+/* Content — centered statement */
 .hero-content {
   position: relative;
   z-index: 2;
   text-align: center;
-  padding-top: 120px;
-  padding-bottom: 80px;
+  padding: var(--spacing-40);
 }
 
-/* Badge */
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-8);
-  font-family: var(--font-body);
-  font-size: var(--text-body-sm);
-  font-weight: var(--font-weight-regular);
-  color: var(--color-silver);
-  background: rgba(39, 39, 53, 0.6);
-  border: 1px solid rgba(112, 112, 125, 0.2);
-  padding: var(--spacing-8) var(--spacing-20);
-  border-radius: var(--radius-pill);
-  margin-bottom: var(--spacing-40);
-  backdrop-filter: blur(8px);
-}
-
-.badge-dot {
-  width: 8px;
-  height: 8px;
-  background: #4ade80;
-  border-radius: 50%;
-  animation: pulse-glow-green 2s ease-in-out infinite;
-}
-
-@keyframes pulse-glow-green {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.4); }
-  50% { box-shadow: 0 0 12px 3px rgba(74, 222, 128, 0.2); }
-}
-
-/* Title */
+/* Title — monumental whisper-weight */
 .hero-title {
-  font-family: var(--font-display);
-  font-size: var(--text-display);
+  font-family: var(--font-primary);
+  font-size: var(--text-hero);
   font-weight: var(--font-weight-light);
-  line-height: var(--leading-display);
-  letter-spacing: var(--tracking-display);
-  color: var(--color-starlight);
-  margin-bottom: var(--spacing-24);
+  line-height: var(--leading-hero);
+  color: var(--color-paper-white);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--spacing-40);
 }
 
-.hero-title-accent {
-  background: linear-gradient(135deg, var(--color-mercury-blue) 0%, #7c8cf5 50%, var(--color-ghost-blue) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Typewriter */
-.hero-typewriter {
-  font-family: var(--font-body);
-  font-size: var(--text-heading-sm);
+/* Typewriter role */
+.hero-role {
+  font-family: var(--font-primary);
+  font-size: var(--text-subheading);
   font-weight: var(--font-weight-regular);
-  color: var(--color-silver);
-  margin-bottom: var(--spacing-24);
-  min-height: 1.4em;
+  color: var(--color-smoke);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  min-height: 1.3em;
 }
 
-.typewriter-cursor {
-  animation: typewriter-cursor 800ms infinite;
-  color: var(--color-mercury-blue);
-  font-weight: var(--font-weight-light);
+.role-cursor {
+  display: inline-block;
+  width: 1px;
+  height: 1em;
+  background: var(--color-paper-white);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: cursorBlink 900ms step-end infinite;
 }
 
-/* Description */
-.hero-description {
-  font-family: var(--font-body);
-  font-size: var(--text-body);
-  font-weight: var(--font-weight-regular);
-  color: var(--color-silver);
-  max-width: 540px;
-  margin: 0 auto var(--spacing-40);
-  line-height: 1.7;
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
 }
 
-/* Actions */
-.hero-actions {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--spacing-16);
-  flex-wrap: wrap;
-}
-
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-8);
-  font-family: var(--font-body);
-  font-size: var(--text-body);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-pure-white);
-  background: var(--color-mercury-blue);
-  padding: var(--spacing-16) var(--spacing-32);
-  border-radius: var(--radius-pill);
-  border: none;
-  cursor: pointer;
-  transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
-}
-
-.btn-primary:hover {
-  background: var(--color-mercury-blue-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(82, 102, 235, 0.3);
-}
-
-.btn-ghost {
-  font-family: var(--font-body);
-  font-size: var(--text-body);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-starlight);
-  background: transparent;
-  border: 1px solid rgba(112, 112, 125, 0.3);
-  padding: var(--spacing-16) var(--spacing-32);
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  transition: border-color var(--transition-fast), background-color var(--transition-fast);
-}
-
-.btn-ghost:hover {
-  border-color: var(--color-mercury-blue);
-  background: rgba(82, 102, 235, 0.06);
-}
-
-/* Scroll Indicator */
-.hero-scroll-indicator {
+/* Scroll indicator — circular text */
+.scroll-indicator {
   position: absolute;
   bottom: 40px;
+  left: 40px;
+  width: 90px;
+  height: 90px;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.scroll-circle {
+  width: 90px;
+  height: 90px;
+  animation: rotateScroll 12s linear infinite;
+}
+
+.scroll-circle text {
+  font-family: var(--font-system);
+  font-size: 8.5px;
+  fill: var(--color-paper-white);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.scroll-arrow {
+  position: absolute;
+  top: 50%;
   left: 50%;
-  transform: translateX(-50%);
-  z-index: 2;
+  transform: translate(-50%, -50%);
+  color: var(--color-paper-white);
+  font-size: 14px;
+  font-weight: var(--font-weight-light);
 }
 
-.scroll-line {
-  width: 1px;
-  height: 48px;
-  background: linear-gradient(180deg, var(--color-mercury-blue), transparent);
-  animation: scroll-pulse 2s ease-in-out infinite;
-}
-
-@keyframes scroll-pulse {
-  0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
-  50% { opacity: 1; transform: scaleY(1); }
+@keyframes rotateScroll {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 /* ── Responsive ── */
 @media (max-width: 768px) {
   .hero-title {
-    font-size: clamp(32px, 8vw, 49px);
+    font-size: clamp(40px, 12vw, 80px);
   }
 
-  .hero-typewriter {
-    font-size: var(--text-subheading);
+  .hero-role {
+    font-size: var(--text-body);
   }
 
-  .hero-content {
-    padding-top: 100px;
+  .scroll-indicator {
+    width: 70px;
+    height: 70px;
+    bottom: 24px;
+    left: 24px;
   }
 
-  .hero-description {
-    font-size: var(--text-body-sm);
+  .scroll-circle {
+    width: 70px;
+    height: 70px;
   }
 }
 </style>

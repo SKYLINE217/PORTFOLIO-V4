@@ -1,8 +1,7 @@
 /* ============================================
-   Mercury — Animation Layer
+   Monopo Saigon — Animation Layer
    ============================================ */
 
-/* ── Keyframes ── */
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -11,7 +10,7 @@
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(32px);
+    transform: translateY(40px);
   }
   to {
     opacity: 1;
@@ -19,49 +18,43 @@
   }
 }
 
-@keyframes slideInLeft {
+@keyframes slideUp {
   from {
     opacity: 0;
-    transform: translateX(-24px);
+    transform: translateY(100%);
   }
   to {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateY(0);
   }
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+@keyframes clipReveal {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
 
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(82, 102, 235, 0.4); }
-  50% { box-shadow: 0 0 20px 4px rgba(82, 102, 235, 0.15); }
+@keyframes lineExpand {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
-@keyframes gradient-shift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+@keyframes rotateScroll {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
-@keyframes typewriter-cursor {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-@keyframes scan-line {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(100vh); }
-}
-
-/* ── Scroll Reveal Classes ── */
+/* ── Scroll Reveals ── */
 @media (prefers-reduced-motion: no-preference) {
   .reveal-target {
     opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 600ms ease, transform 600ms ease;
+    transform: translateY(40px);
+    transition: opacity 800ms cubic-bezier(0.16, 1, 0.3, 1),
+                transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .reveal-target.is-revealed {
@@ -69,35 +62,31 @@
     transform: translateY(0);
   }
 
-  /* Stagger delays for children */
+  /* Stagger */
   .reveal-stagger > .reveal-target:nth-child(1) { transition-delay: 0ms; }
-  .reveal-stagger > .reveal-target:nth-child(2) { transition-delay: 80ms; }
-  .reveal-stagger > .reveal-target:nth-child(3) { transition-delay: 160ms; }
-  .reveal-stagger > .reveal-target:nth-child(4) { transition-delay: 240ms; }
-  .reveal-stagger > .reveal-target:nth-child(5) { transition-delay: 320ms; }
-  .reveal-stagger > .reveal-target:nth-child(6) { transition-delay: 400ms; }
-  .reveal-stagger > .reveal-target:nth-child(7) { transition-delay: 480ms; }
-  .reveal-stagger > .reveal-target:nth-child(8) { transition-delay: 560ms; }
+  .reveal-stagger > .reveal-target:nth-child(2) { transition-delay: 100ms; }
+  .reveal-stagger > .reveal-target:nth-child(3) { transition-delay: 200ms; }
+  .reveal-stagger > .reveal-target:nth-child(4) { transition-delay: 300ms; }
+  .reveal-stagger > .reveal-target:nth-child(5) { transition-delay: 400ms; }
+  .reveal-stagger > .reveal-target:nth-child(6) { transition-delay: 500ms; }
 
-  /* Hero entrance stagger */
-  .hero-entrance-1 { animation: fadeUp 800ms ease forwards; animation-delay: 200ms; opacity: 0; }
-  .hero-entrance-2 { animation: fadeUp 800ms ease forwards; animation-delay: 400ms; opacity: 0; }
-  .hero-entrance-3 { animation: fadeUp 800ms ease forwards; animation-delay: 600ms; opacity: 0; }
-  .hero-entrance-4 { animation: fadeUp 800ms ease forwards; animation-delay: 800ms; opacity: 0; }
-  .hero-entrance-5 { animation: fadeUp 800ms ease forwards; animation-delay: 1000ms; opacity: 0; }
+  /* Hero entrance — cinematic */
+  .hero-entrance-1 { animation: fadeUp 1200ms cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: 300ms; opacity: 0; }
+  .hero-entrance-2 { animation: fadeUp 1200ms cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: 600ms; opacity: 0; }
+  .hero-entrance-3 { animation: fadeUp 1200ms cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: 900ms; opacity: 0; }
+  .hero-entrance-4 { animation: fadeUp 1200ms cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: 1200ms; opacity: 0; }
 
-  /* Nav entrance */
-  .nav-entrance { animation: fadeIn 600ms ease forwards; animation-delay: 100ms; opacity: 0; }
+  /* Nav fade */
+  .nav-entrance { animation: fadeIn 800ms ease forwards; animation-delay: 200ms; opacity: 0; }
 }
 
-/* Reduced motion — show everything, skip animations */
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .reveal-target,
   .hero-entrance-1,
   .hero-entrance-2,
   .hero-entrance-3,
   .hero-entrance-4,
-  .hero-entrance-5,
   .nav-entrance {
     opacity: 1 !important;
     transform: none !important;
